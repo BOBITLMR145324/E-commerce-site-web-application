@@ -1,0 +1,269 @@
+/*Background Carousel Animation*/
+
+@keyframes background-cycle {
+    /* 0% (Start): Show the first background image */
+    0% {
+        background-image: url('images/back4.avif');
+    }
+    /* 49.9% (Almost halfway): Still show the first image */
+    49.9% {
+        background-image: url('images/back3.avif');
+    }
+    /* 50% (Halfway): Switch to the second image */
+    50% {
+        background-image: url('images/back4.avif');
+    }
+    /* 99.9% (Almost end): Still show the second image */
+    99.9% {
+        background-image: url('images/back.webp');
+    }
+    /* 100% (End): Cycles back to 0% and repeats */
+}
+
+/* CSS Variables / Theme */
+:root{
+  --bg:#f7f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --text:#111827;
+  --accent:#0b74ff;
+  --accent-600:#095ecf;
+  --danger:#ef4444;
+  --radius:12px;
+  --container-max:1200px;
+  --gap:1rem;
+  --shadow: 0 8px 20px rgba(10,20,40,0.06);
+  --glass: rgba(255,255,255,0.6);
+  --nav-height:72px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size:16px;
+  line-height:1.45;
+  /* KEY: Set body to use relative positioning so ::before can be absolute */
+  position: relative; 
+}
+/* The main content should appear above the background image */
+main {
+    position: relative;
+    z-index: 10;
+    padding-top: 1rem; /* Adjust as needed */
+}
+
+/*full-screen, fixed, animated background layer */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+    
+    /*background low-opacity black color (10% opacity in this case) */
+    background-color: rgba(0, 0, 0, 0.1); 
+
+    /*Apply the BLUR to the background images *behind* this layer */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px); /* For Safari support */
+
+    /* Animation and other background properties remain */
+    background-size: cover; 
+    background-position: center center;
+    background-repeat: no-repeat;
+    animation-name: background-cycle;
+    animation-duration: 50s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+a{color:var(--accent);text-decoration:none}
+.container{max-width:var(--container-max);margin:0 auto;padding:0 1rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:80;
+  backdrop-filter: blur(6px);
+  background:rgba(255,255,255,0.75);
+  border-bottom:1px solid rgba(15,23,42,0.04);
+  height:var(--nav-height);
+  display:flex;align-items:center;
+}
+.header-inner{display:flex;align-items:center;gap:1rem;width:100%;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:0.6rem;font-weight:700}
+.logo img{height:40px;width:auto}
+.main-nav ul{display:flex;gap:0.75rem;list-style:none;padding:0;margin:0}
+.main-nav a{padding:0.5rem 0.6rem;color:var(--muted);border-radius:8px}
+.main-nav a:hover{background:rgba(11,116,255,0.06);color:var(--accent-600)}
+.header-actions{display:flex;align-items:center;gap:0.6rem}
+
+/* Cart button and badge */
+.btn{
+  display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 0.7rem;border-radius:10px;background:var(--accent);color:white;border:0;cursor:pointer;
+}
+.icon-btn{background:transparent;border:0;padding:0.3rem 0.4rem;border-radius:8px;cursor:pointer}
+.badge{background:#fff;color:var(--accent);padding:0.15rem 0.45rem;border-radius:999px;font-weight:600;font-size:0.9rem;box-shadow:var(--shadow)}
+
+/* Hero */
+.hero{
+  padding:2.2rem 0 1.2rem 0;
+  display:flex;gap:1.25rem;align-items:center;
+}
+.hero-left{flex:1}
+.hero h1{margin:0;font-size:1.8rem}
+.hero p{color:var(--muted);margin:0.5rem 0 1rem 0}
+.hero-cta{display:flex;gap:0.6rem}
+
+/*Frosted Glass Card for readability */
+.hero-left {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.7); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--text); 
+    position: relative; /* Ensure it stacks correctly */
+    z-index: 20; /* Ensure it is above the background and the backdrop blur */
+}
+
+/* Text Reversion: Change text back to dark for high contrast against the new white box */
+.hero-left h1 {
+    color: var(--text) !important; 
+    text-shadow: none; /* Remove previous shadow */
+    font-weight: 800;
+}
+
+.hero-left p {
+    color: var(--muted) !important; 
+    text-shadow: none; /* Remove previous shadow */
+    margin: 0.5rem 0 1.2rem 0; /* Keeps the original margin but removes overrides */
+}
+
+/* Defensive Stacking Context*/
+.hero {
+    position: relative;
+    z-index: 10;
+}
+
+/* Target the main heading */
+.hero-left h1 {
+    color: rgb(0, 213, 255) !important; 
+    
+    /* Apply a very subtle shadow to lift the text off the blurred background */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+    
+    /* Ensure the font is bold/strong for clarity */
+    font-weight: 900; 
+    font-size: 4.5rem; /* Make it slightly larger for impact */
+    margin: 0;
+}
+
+/* Target the paragraph tagline */
+.hero-left p {
+    /* Change text color to a soft white or light gray */
+    color: #6e0505 !important; 
+    
+    /* Apply a less intense shadow than the heading */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+    
+    /* Increase spacing below the text for better separation */
+    margin: 0.5rem 0 1.2rem 0;
+    
+    /* Ensure it has a strong z-index if needed (though hero should be high already) */
+    position: relative;
+    z-index: 20;
+}
+
+/* Also update the Hero Container to ensure it's on top of the backdrop */
+.hero {
+    position: relative;
+    z-index: 10;
+}
+
+/* Grid layout for main */
+.grid{display:grid;grid-template-columns: 280px 1fr;width:100%;gap:1rem;align-items:start}
+@media (max-width:980px){ .grid{grid-template-columns:1fr} }
+
+/* Sidebar filters */
+.sidebar{background:var(--card);padding:1rem;border-radius:var(--radius);box-shadow:var(--shadow)}
+.filter-title{font-weight:600;margin-bottom:0.5rem}
+.input, select{width:100%;padding:0.5rem;border-radius:8px;border:1px solid #5c4040;background:transparent}
+
+/* Catalog / products */
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:1000px){ .product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){ .product-grid{grid-template-columns:1fr} }
+
+.product-card{background:var(--card);padding:0.8rem;border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:0.6rem}
+.product-card .imgwrap{width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:8px}
+.product-card img{width:100%;height:100%;object-fit:cover;display:block}
+.product-title{font-weight:600;margin:0}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:0.5rem}
+.price{color:var(--accent);font-weight:700}
+.meta{color:var(--muted);font-size:0.9rem}
+
+/* product actions */
+.card-actions{display:flex;gap:0.5rem;align-items:center}
+.card-actions button{flex:1;padding:0.6rem;border-radius:10px;border:0;cursor:pointer}
+.add-btn{background:linear-gradient(180deg,var(--accent),var(--accent-600));color:white}
+.view-btn{background:#f3f6fb;border:1px solid #e6e9ef;color:var(--text)}
+
+/* Slide-out cart */
+.cart-panel{position:fixed;right:0;top:0;height:100%;width:360px;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.9,.3,1);z-index:120;padding:1rem;background:var(--card);box-shadow:-12px 0 30px rgba(10,20,40,0.08);display:flex;flex-direction:column}
+.cart-panel.open{transform:translateX(0)}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:0.5rem;border-bottom:1px solid #eef2f6}
+.cart-list{flex:1;overflow:auto;padding:0.5rem 0;display:flex;flex-direction:column;gap:0.6rem}
+.cart-item{display:flex;gap:0.6rem;align-items:center;background:#fbfdff;padding:0.5rem;border-radius:10px}
+.cart-item img{width:64px;height:48px;object-fit:cover;border-radius:6px}
+.qty-controls{display:flex;align-items:center;gap:0.4rem}
+.small{font-size:0.85rem;color:var(--muted)}
+
+/* Checkout modal (center) */
+.modal-backdrop{position:fixed;inset:0;background:rgba(3,7,18,0.45);display:none;align-items:center;justify-content:center;z-index:150}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--card);padding:1rem;border-radius:12px;max-width:720px;width:100%;box-shadow:var(--shadow)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem}
+@media(max-width:700px){ .form-row{grid-template-columns:1fr} }
+
+/* Product detail modal */
+.product-modal .gallery{display:grid;grid-template-columns:1fr 260px;gap:0.6rem}
+@media(max-width:900px){ .product-modal .gallery{grid-template-columns:1fr} }
+.thumb{height:64px;width:64px;object-fit:cover;border-radius:8px;border:1px solid #eaeef6}
+
+/* Bookings section */
+.bookings{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1rem 0}
+@media(max-width:900px){ .bookings{grid-template-columns:1fr} }
+.booking-card{background:linear-gradient(180deg,#fff,#fbfdff);padding:1rem;border-radius:12px;box-shadow:var(--shadow)}
+
+/* Admin prototype */
+.admin{background:var(--card);padding:1rem;border-radius:12px;box-shadow:var(--shadow)}
+.admin h3{margin:0 0 0.6rem 0}
+
+/* Footer */
+.site-footer{padding:1.2rem 0;color:rgb(0, 0, 0);margin-top:2rem;text-align:center;background-color: #0b74ff}
+
+/* Toast */
+.toast{position:fixed;right:1rem;bottom:1rem;background:#111827;color:white;padding:0.6rem 0.9rem;border-radius:999px;box-shadow:var(--shadow);transform:translateY(20px);opacity:0;transition:all .28s}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* Utilities */
+.kv{display:flex;gap:0.5rem;align-items:center}
+.small-muted{font-size:0.85rem;color:var(--muted)}
+.center{display:flex;align-items:center;justify-content:center}
+
+/* responsiveness tweaks */
+@media (max-width:600px){
+  .site-header{height:64px}
+  .hero h1{font-size:1.3rem}
+  .header-inner{padding:0 0.4rem}
+  .cart-panel{width:100%}
+}

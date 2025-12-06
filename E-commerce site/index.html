@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="SamMutk Solutions storefront" />
+  <title>SamMutk Solutions</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="images/Logo.png" alt="SamMutk logo">
+        <div class="small-muted">Tech. Devices & Services</div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#catalog">Catalog</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#bookings">Bookings</a></li>
+          <li><a href="#admin">Admin</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <input id="search" class="input" placeholder="Search products..." aria-label="Search products" style="width:220px">
+        <button id="cart-toggle" class="btn" aria-expanded="false" aria-controls="cart-panel">
+          Cart <span id="cart-count" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>SamMutk Solutions</h1>
+        <p>Buy Tech. devices, accessories and book services at an affordable price.</p>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn">Browse catalog</a>
+          <a href="#services" class="view-btn small-muted" style="padding:0.55rem 0.8rem;border-radius:10px;background:transparent;border:1px solid #e6e9ef">Our Services</a>
+        </div>
+      </div>
+      <div class="hero-right center" style="flex:0 0 300px">
+        <img src="images/blackfri..webp" alt="Promo" style="width:100%;border-radius:12px;box-shadow:var(--shadow)">
+      </div>
+    </section>
+
+    <section class="grid" aria-labelledby="catalog">
+      <aside class="sidebar" aria-label="Catalog filters">
+        <div>
+          <div class="filter-title">Filter by category</div>
+          <select id="filter-cat" class="input" aria-label="Filter category">
+            <option value="">All</option>
+            <option value="New">New</option>
+            <option value="Refurbished">Refurbished</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+        </div>
+
+        <div style="margin-top:0.75rem">
+          <div class="filter-title">Sort</div>
+          <select id="sort" class="input">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price — low to high</option>
+            <option value="price-desc">Price — high to low</option>
+          </select>
+        </div>
+
+        <div style="margin-top:0.75rem">
+          <div class="filter-title">Quick links</div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem">
+            <a href="#bookings" class="small-muted">Book a repair</a>
+            <a href="#admin" class="small-muted">Admin panel </a>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <section id="catalog">
+          <h2 id="catalog-title">Catalog</h2>
+          <div id="product-grid" class="product-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="services" style="margin-top:1.2rem">
+          <h2>Services</h2>
+          <div class="bookings" id="service-list">
+            <div class="booking-card">
+              <h3>Printer Services, (printing,photocopying).</h3>
+              <p class="small-muted">Black & white, color, and large-format printing. Same-day pickup available.</p>
+              <div style="margin-top:0.6rem">
+                <button class="btn" data-service="printing">Book printing</button>
+              </div>
+            </div>
+
+            <div class="booking-card">
+              <h3>Repair & Diagnostics</h3>
+              <p class="small-muted">Screen replacement, battery, software and general hardware repairs.</p>
+              <div style="margin-top:0.6rem">
+                <button class="btn" data-service="repair">Book repair</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bookings" style="margin-top:1.2rem">
+          <h2>Bookings</h2>
+          <div class="booking-card">
+            <p class="small-muted">Use the booking form to reserve a service appointment. This demo stores bookings locally (simulate server later).</p>
+            <form id="booking-form" style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:0.6rem">
+              <input name="name" class="input" placeholder="Full name" required>
+              <input name="phone" class="input" placeholder="Phone number" required>
+              <select name="service" class="input" required>
+                <option value="repair">Repair</option>
+                <option value="printing">Printing</option>
+                <option value="training">Training</option>
+              </select>
+              <input name="date" type="date" class="input" required>
+              <textarea name="notes" placeholder="Notes (address / model / details)" style="grid-column:1 / -1;padding:0.6rem;border-radius:8px;border:1px solid #e6e9ef"></textarea>
+              <div style="grid-column:1 / -1;display:flex;gap:0.6rem">
+                <button type="submit" class="btn">Request booking</button>
+                <button type="button" id="view-bookings" class="view-btn" style="padding:0.6rem;border-radius:10px">View local bookings</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="admin" style="margin-top:1.2rem">
+          <div class="admin">
+            <h3>Admin</h3>
+            <p class="small-muted">This area demonstrates a front-end admin User Interface, UI: Enables product creation, order list (from cart), and booking list.</p>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:0.8rem">
+              <div>
+                <h4 style="margin:0 0 0.4rem 0">Add product</h4>
+                <form id="admin-product-form" style="display:grid;gap:0.5rem">
+                  <input name="title" class="input" placeholder="Title" required>
+                  <input name="price" class="input" placeholder="Price (KES)" required type="number">
+                  <input name="image" class="input" placeholder="Image URL (single main URL)" required>
+                  <select name="category" class="input">
+                    <option>New</option><option>Refurbished</option><option>Accessories</option>
+                  </select>
+                  <button class="btn" type="submit">Add product</button>
+                </form>
+              </div>
+
+              <div>
+                <h4 style="margin:0 0 0.4rem 0">Data snapshots</h4>
+                <div style="display:flex;gap:0.6rem">
+                  <button id="export-products" class="view-btn" style="padding:0.5rem;border-radius:10px">Export products</button>
+                  <button id="export-bookings" class="view-btn" style="padding:0.5rem;border-radius:10px">Export bookings</button>
+                </div>
+                <div style="margin-top:0.6rem">
+                  <small class="small-muted">Tip: Developer can wire these to an API to persist server-side.</small>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cart-panel" class="cart-panel" aria-hidden="true">
+    <div class="cart-header">
+      <strong>Your cart</strong>
+      <div>
+        <button id="checkout-btn" class="btn" style="margin-right:0.6rem">Checkout</button>
+        <button id="close-cart" class="icon-btn" aria-label="Close cart">✕</button>
+      </div>
+    </div>
+    <div id="cart-list" class="cart-list"></div>
+    <div style="padding-top:0.6rem;border-top:1px solid #eef2f6;margin-top:0.6rem">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="small-muted">Subtotal</div>
+        <div id="cart-subtotal" style="font-weight:700">KES 0</div>
+      </div>
+      <div style="margin-top:0.6rem;display:flex;gap:0.6rem">
+        <button id="checkout-now" class="btn" style="flex:1">Proceed to payment</button>
+        <button id="clear-cart" class="view-btn" style="padding:0.6rem;border-radius:10px">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="modal" class="modal">
+      </div>
+  </div>
+
+  <div id="toast" class="toast">Saved</div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> SamMutk Solutions</small>
+    </div>
+  </footer>
+
+  <script>
+/*
+  index.html JS: renders products, cart, checkout flow, bookings and admin simulation.
+  This is a front-end only demo; replace simulated APIs with real endpoints later.
+*/
+
+/* -------------------------
+    Sample product data (demo)
+    - UPDATED to use 'images' array for multiple URLs -
+    ------------------------- */
+const sampleProducts = [
+  {
+    id: 'p001',
+    title: 'Refurbished Laptop — Model, (HP)',
+    price: 24999,
+    currency: 'KES',
+    // Now an array to hold multiple image URLs
+    images: [
+      './images/laptop.jpg',
+    ],
+    category: 'Refurbished',
+    stock: 5,
+    description: 'Refurbished laptop, 8GB RAM, 256GB SSD.'
+  },
+  {
+    id: 'p002',
+    title: 'New Smartphone — Model, (SamSung Galaxy)',
+    price: 39999,
+    currency: 'KES',
+    images: [
+      'images/Smartphone.jpg',
+    ],
+    category: 'New',
+    stock: 12,
+    description: 'Latest smartphone with 6.5" display and 128GB storage.'
+  },
+  {
+    id: 'p003',
+    title: 'Wireless headphones',
+    price: 3499,
+    currency: 'KES',
+    images: [
+      'images/headphones.jpg',
+    ],
+    category: 'Accessories',
+    stock: 20,
+    description: 'Noise-cancelling wireless earbuds with charging case.'
+  },
+  {
+    id: 'p004',
+    title: 'Refurbished Desktop PC',
+    price: 19999,
+    currency: 'KES',
+    images: [
+      'images/computer.jpg'],
+    category: 'Refurbished',
+    stock: 3,
+    description: 'Desktop suitable for office tasks and light design.'
+  },
+  {
+    id: 'p005',
+    title: 'HP Laptop Charger',
+    price: 2499,
+    currency: 'KES',
+    images: [
+      'images/Charger.jpg',
+    ],
+    category: 'Accessories',
+    stock: 40,
+    description: 'Universal laptop charger with multiple tips.'
+  },
+  {
+    id: 'p006',
+    title: 'Lenovo Tablet',
+    price: 15999,
+    currency: 'KES',
+    images: [
+      'images/tablet.jpg'],
+    category: 'New',
+    stock: 7,
+    description: 'Lenovo Tablet is great for media and productivity; It has a big screen and high speed core suitable for multi-browsing.'
+  }
+];
+
+/* -------------------------
+    Utility: DOM refs & helpers
+    ------------------------- */
+const productGrid = document.getElementById('product-grid');
+const cartPanel = document.getElementById('cart-panel');
+const cartToggle = document.getElementById('cart-toggle');
+const cartCountEl = document.getElementById('cart-count');
+const cartList = document.getElementById('cart-list');
+const cartSubtotalEl = document.getElementById('cart-subtotal');
+const modalBackdrop = document.getElementById('modal-backdrop');
+const modal = document.getElementById('modal');
+const toast = document.getElementById('toast');
+const searchInput = document.getElementById('search');
+const filterCat = document.getElementById('filter-cat');
+const sortSelect = document.getElementById('sort');
+const yearEl = document.getElementById('year');
+yearEl.textContent = new Date().getFullYear();
+
+/* Format currency (KES) */
+function formatPrice(amount, currency='KES'){
+  return new Intl.NumberFormat('en-KE',{ style:'currency', currency }).format(amount);
+}
+
+/* -------------------------
+    Cart module (localStorage)
+    ------------------------- */
+const Cart = {
+  key: 'sm_cart_v1',
+  data: {}, // productId => qty
+  load(){
+    try {
+      const raw = localStorage.getItem(this.key);
+      this.data = raw ? JSON.parse(raw) : {};
+    } catch(e){
+      this.data = {};
+    }
+    this.updateUI();
+  },
+  save(){ localStorage.setItem(this.key, JSON.stringify(this.data)); this.updateUI(); },
+  add(id, qty=1){
+    this.data[id] = (this.data[id] || 0) + qty;
+    if(this.data[id] <= 0) delete this.data[id];
+    this.save();
+    showToast('Added to cart');
+  },
+  remove(id){
+    delete this.data[id];
+    this.save();
+  },
+  updateQty(id, qty){
+    if(qty <= 0) { this.remove(id); return; }
+    this.data[id] = qty;
+    this.save();
+  },
+  clear(){ this.data = {}; this.save(); },
+  getCount(){ return Object.values(this.data).reduce((s,q)=>s+q,0); },
+  getSubtotal(){
+    let sum = 0;
+    for(const id in this.data){
+      const p = App.getProduct(id); if(!p) continue;
+      sum += p.price * this.data[id];
+    }
+    return sum;
+  },
+  updateUI(){
+    cartCountEl.textContent = this.getCount();
+    renderCartItems();
+    cartSubtotalEl.textContent = formatPrice(this.getSubtotal());
+  }
+};
+
+/* -------------------------
+    App core: products, render
+    ------------------------- */
+const App = {
+  products: [],
+  init(){
+    // load initial product set (in production fetch from API)
+    this.products = loadPersistedProducts().length ? loadPersistedProducts() : sampleProducts.slice();
+    renderProducts(this.products);
+    Cart.load();
+    attachUIHandlers();
+  },
+  getProduct(id){
+    return this.products.find(p=>p.id===id);
+  },
+  addProduct(p){
+    // When adding a new product via admin form, ensure the 'image' property is converted to an 'images' array
+    if(typeof p.image === 'string') {
+        p.images = [p.image];
+        delete p.image;
+    }
+    this.products.unshift(p);
+    persistProducts(this.products);
+    renderProducts(this.products);
+  },
+  searchFilterSort(){
+    const q = (searchInput.value || '').trim().toLowerCase();
+    const cat = filterCat.value;
+    const sort = sortSelect.value;
+
+    let list = this.products.slice();
+    if(cat) list = list.filter(p=>p.category === cat);
+    if(q) list = list.filter(p => (p.title + ' ' + p.description).toLowerCase().includes(q));
+    if(sort === 'price-asc') list.sort((a,b)=>a.price - b.price);
+    if(sort === 'price-desc') list.sort((a,b)=>b.price - a.price);
+    renderProducts(list);
+  }
+};
+
+/* -------------------------
+    Rendering functions
+    ------------------------- */
+function renderProducts(list){
+  productGrid.innerHTML = '';
+  if(list.length === 0) {
+    productGrid.innerHTML = `<div class="small-muted">No products found.</div>`;
+    return;
+  }
+  list.forEach(p=>{
+    // Use the FIRST image in the array for the main thumbnail
+    const imageUrl = p.images && p.images.length > 0 ? p.images[0] : 'https://via.placeholder.com/600x380?text=No+Image';
+    
+    const card = document.createElement('article');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <div class="imgwrap"><img src="${imageUrl}" alt="${p.title}"></div>
+      <div style="flex:1">
+        <h3 class="product-title">${p.title}</h3>
+        <div class="meta">${p.category} • ${p.stock} in stock</div>
+        <div style="height:0.6rem"></div>
+        <div class="price-row">
+          <div class="price">${formatPrice(p.price, p.currency)}</div>
+          <div class="small-muted">Payable</div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="view-btn" data-view-id="${p.id}">View</button>
+        <button class="add-btn" data-add-id="${p.id}">Add</button>
+      </div>
+    `;
+    productGrid.appendChild(card);
+  });
+
+  // attach listeners for newly rendered buttons
+  productGrid.querySelectorAll('[data-add-id]').forEach(btn=>{
+    btn.addEventListener('click', (e)=> {
+      const id = btn.getAttribute('data-add-id');
+      Cart.add(id, 1);
+    });
+  });
+  productGrid.querySelectorAll('[data-view-id]').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      const id = btn.getAttribute('data-view-id');
+      openProductModal(id);
+    });
+  });
+}
+
+function renderCartItems(){
+  cartList.innerHTML = '';
+  const ids = Object.keys(Cart.data);
+  if(ids.length === 0){
+    cartList.innerHTML = `<div class="small-muted">Your cart is empty.</div>`;
+    return;
+  }
+  ids.forEach(id=>{
+    const p = App.getProduct(id);
+    if(!p) return;
+    const qty = Cart.data[id];
+    
+    // Use the FIRST image in the array for the cart thumbnail
+    const imageUrl = p.images && p.images.length > 0 ? p.images[0] : 'https://via.placeholder.com/60x60?text=No+Image';
+
+    const item = document.createElement('div');
+    item.className = 'cart-item';
+    item.innerHTML = `
+      <img src="${imageUrl}" alt="${p.title}">
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:600">${p.title}</div>
+          <div class="small-muted">${formatPrice(p.price)}</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.4rem">
+          <div class="qty-controls">
+            <button data-dec="${id}" class="icon-btn">−</button>
+            <div style="padding:0.25rem 0.5rem;border-radius:6px;background:#fff;border:1px solid #eef2f6">${qty}</div>
+            <button data-inc="${id}" class="icon-btn">+</button>
+          </div>
+          <button data-remove="${id}" class="view-btn" style="padding:0.4rem;border-radius:8px">Remove</button>
+        </div>
+      </div>
+    `;
+    cartList.appendChild(item);
+  });
+
+  // listeners
+  cartList.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click', e=>{
+    const id = b.getAttribute('data-inc'); Cart.add(id,1);
+  }));
+  cartList.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click', e=>{
+    const id = b.getAttribute('data-dec'); Cart.add(id,-1);
+  }));
+  cartList.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click', e=>{
+    const id = b.getAttribute('data-remove'); Cart.remove(id);
+  }));
+}
+
+/* -------------------------
+    Product modal (detail)
+    ------------------------- */
+function openProductModal(id){
+  const p = App.getProduct(id);
+  if(!p) return;
+  
+  // Use the FIRST image in the array for the main modal image
+  const mainImageUrl = p.images && p.images.length > 0 ? p.images[0] : 'https://via.placeholder.com/600x380?text=No+Image';
+
+  // NOTE: If you wanted to display multiple images in the modal, you would iterate 
+  // over p.images here to create thumbnails or a carousel. This demo uses only the first.
+
+  modal.innerHTML = `
+    <div class="product-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">${p.title}</h3>
+        <button id="modal-close" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div style="height:12px"></div>
+      <div class="gallery">
+        <div>
+          <img src="${mainImageUrl}" alt="${p.title}" style="width:100%;border-radius:8px;box-shadow:var(--shadow)">
+          <div style="height:0.6rem"></div>
+          <div class="small-muted">${p.description}</div>
+        </div>
+        <div>
+          <div style="background:#fbfdff;padding:0.8rem;border-radius:8px">
+            <div style="font-weight:700">${formatPrice(p.price)}</div>
+            <div class="small-muted" style="margin-top:0.2rem">${p.category} • ${p.stock} in stock</div>
+            <div style="height:0.6rem"></div>
+            <div style="display:flex;gap:0.5rem">
+              <button id="modal-add" class="btn" style="flex:1">Add to cart</button>
+              <button id="modal-buy" class="view-btn" style="padding:0.6rem;border-radius:10px">Buy now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  modalBackdrop.classList.add('open');
+  modalBackdrop.setAttribute('aria-hidden','false');
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-add').addEventListener('click', ()=>{ Cart.add(p.id,1); closeModal(); });
+  document.getElementById('modal-buy').addEventListener('click', ()=>{ closeModal(); openCheckoutModal(); });
+}
+
+function closeModal(){
+  modalBackdrop.classList.remove('open');
+  modalBackdrop.setAttribute('aria-hidden','true');
+  modal.innerHTML = '';
+}
+
+/* -------------------------
+    Checkout / payment (simulated)
+    ------------------------- */
+function openCheckoutModal(){
+  modal.innerHTML = `
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Checkout</h3>
+        <button id="modal-close2" class="icon-btn">✕</button>
+      </div>
+      <div style="height:10px"></div>
+      <form id="checkout-form">
+        <div class="form-row">
+          <input name="name" class="input" placeholder="Full name" required>
+          <input name="phone" class="input" placeholder="Phone (e.g., +254...)" required>
+        </div>
+        <div style="height:0.6rem"></div>
+        <input name="address" class="input" placeholder="Delivery address" required>
+        <div style="height:0.6rem"></div>
+        <div style="display:flex;gap:0.6rem;align-items:center;justify-content:space-between">
+          <div class="small-muted">Total</div>
+          <div style="font-weight:700" id="checkout-total">${formatPrice(Cart.getSubtotal())}</div>
+        </div>
+        <div style="height:0.6rem"></div>
+        <div style="display:flex;gap:0.6rem">
+          <button type="submit" class="btn">Pay (simulate)</button>
+          <button type="button" id="cancel-checkout" class="view-btn" style="padding:0.6rem;border-radius:10px">Cancel</button>
+        </div>
+      </form>
+    </div>
+  `;
+  modalBackdrop.classList.add('open');
+  modalBackdrop.setAttribute('aria-hidden','false');
+
+  document.getElementById('modal-close2').addEventListener('click', closeModal);
+  document.getElementById('cancel-checkout').addEventListener('click', closeModal);
+
+  document.getElementById('checkout-form').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    // Simulate payment flow: in production integrate M-Pesa / Flutterwave here.
+    simulatePayment().then(res=>{
+      showToast('Payment received — order placed');
+      // create "order" from cart
+      const order = {
+        id: 'ORD' + Date.now(),
+        created: new Date().toISOString(),
+        items: JSON.parse(JSON.stringify(Cart.data)),
+        total: Cart.getSubtotal(),
+        customer: { name: e.target.name.value, phone: e.target.phone.value, address: e.target.address.value }
+      };
+      persistOrder(order);
+      Cart.clear();
+      closeModal();
+    });
+  });
+}
+
+function simulatePayment(){
+  // returns a resolved promise after a short delay to simulate network + payment flow
+  return new Promise(resolve => setTimeout(()=>resolve({ success:true }), 1200));
+}
+
+/* -------------------------
+    Booking form handling
+    ------------------------- */
+const bookingForm = document.getElementById('booking-form');
+bookingForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const booking = {
+    id: 'BKG' + Date.now(),
+    name: fd.get('name'),
+    phone: fd.get('phone'),
+    service: fd.get('service'),
+    date: fd.get('date'),
+    notes: fd.get('notes'),
+    created: new Date().toISOString()
+  };
+  persistBooking(booking);
+  showToast('Booking requested');
+  e.target.reset();
+});
+
+document.getElementById('view-bookings').addEventListener('click', ()=>{
+  const list = loadBookings();
+  openModalContent(`<h3>Local bookings</h3><div style="max-height:320px;overflow:auto">${list.map(b=>`<div style="padding:0.6rem;border-bottom:1px solid #eef2f6"><strong>${b.service}</strong> — ${b.name}<div class="small-muted">${b.date} • ${b.phone}</div></div>`).join('')}</div><div style="height:0.6rem"></div><button id="closebk" class="btn">Close</button>`);
+  document.getElementById('closebk').addEventListener('click', closeModal);
+});
+
+/* -------------------------
+    Admin product form
+    ------------------------- */
+document.getElementById('admin-product-form').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const p = {
+    id: 'p' + Date.now(),
+    title: fd.get('title'),
+    price: Number(fd.get('price')),
+    currency: 'KES',
+    // Admin form only takes a single image URL, which is converted to an array in App.addProduct
+    image: fd.get('image'), 
+    category: fd.get('category'),
+    stock: 10,
+    description: 'Added via admin demo'
+  };
+  App.addProduct(p);
+  showToast('Product added');
+  e.target.reset();
+});
+
+/* Export buttons */
+document.getElementById('export-products').addEventListener('click', ()=>{
+  const data = JSON.stringify(loadPersistedProducts(), null, 2);
+  openModalContent(`<h3>Products (JSON)</h3><pre style="max-height:360px;overflow:auto;background:#f7fbff;padding:0.8rem;border-radius:8px">${escapeHtml(data)}</pre><div style="height:0.6rem"></div><button id="closeexp" class="btn">Close</button>`);
+  document.getElementById('closeexp').addEventListener('click', closeModal);
+});
+document.getElementById('export-bookings').addEventListener('click', ()=>{
+  const data = JSON.stringify(loadBookings(), null, 2);
+  openModalContent(`<h3>Bookings (JSON)</h3><pre style="max-height:360px;overflow:auto;background:#f7fbff;padding:0.8rem;border-radius:8px">${escapeHtml(data)}</pre><div style="height:0.6rem"></div><button id="closeexp2" class="btn">Close</button>`);
+  document.getElementById('closeexp2').addEventListener('click', closeModal);
+});
+
+/* Quick booking buttons on services */
+document.querySelectorAll('[data-service]').forEach(b => {
+  b.addEventListener('click', ()=> {
+    const svc = b.getAttribute('data-service');
+    document.getElementById('bookings').scrollIntoView({behavior:'smooth'});
+    showToast('Open booking form — choose date & provide details');
+    // preselect service
+    document.querySelector('#booking-form select[name="service"]').value = svc;
+  });
+});
+
+/* -------------------------
+    Data persistence (localStorage demo)
+    ------------------------- */
+const P_PRODUCTS = 'sm_products_v1';
+const P_BOOKINGS = 'sm_bookings_v1';
+const P_ORDERS = 'sm_orders_v1';
+
+function persistProducts(arr){
+  localStorage.setItem(P_PRODUCTS, JSON.stringify(arr));
+}
+function loadPersistedProducts(){
+  try { return JSON.parse(localStorage.getItem(P_PRODUCTS) || '[]') } catch(e) { return [] }
+}
+function persistBooking(b){
+  const cur = loadBookings(); cur.unshift(b); localStorage.setItem(P_BOOKINGS, JSON.stringify(cur));
+}
+function loadBookings(){ try { return JSON.parse(localStorage.getItem(P_BOOKINGS) || '[]') } catch(e){ return [] } }
+function persistOrder(o){
+  const cur = loadOrders(); cur.unshift(o); localStorage.setItem(P_ORDERS, JSON.stringify(cur));
+}
+function loadOrders(){ try { return JSON.parse(localStorage.getItem(P_ORDERS) || '[]') } catch(e){ return [] } }
+
+/* -------------------------
+    Modal helpers & toast
+    ------------------------- */
+function openModalContent(html){
+  modal.innerHTML = html;
+  modalBackdrop.classList.add('open');
+  modalBackdrop.setAttribute('aria-hidden','false');
+}
+function showToast(text, ms=2500){
+  toast.textContent = text;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), ms);
+}
+function escapeHtml(str){ return str.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+/* -------------------------
+    simulate / UI event wiring
+    ------------------------- */
+function attachUIHandlers(){
+  // cart toggle
+  cartToggle.addEventListener('click', ()=> {
+    const open = cartPanel.classList.toggle('open');
+    cartToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.getElementById('close-cart').addEventListener('click', ()=> cartPanel.classList.remove('open'));
+  document.getElementById('checkout-btn').addEventListener('click', openCheckoutModal);
+  document.getElementById('checkout-now').addEventListener('click', openCheckoutModal);
+  document.getElementById('clear-cart').addEventListener('click', ()=> { Cart.clear(); showToast('Cart cleared') });
+
+  // backdrop close
+  modalBackdrop.addEventListener('click', (e)=>{
+    if(e.target === modalBackdrop) closeModal();
+  });
+
+  // search / filter
+  let searchTimer;
+  searchInput.addEventListener('input', ()=> {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(()=>App.searchFilterSort(), 220);
+  });
+  filterCat.addEventListener('change', ()=>App.searchFilterSort());
+  sortSelect.addEventListener('change', ()=>App.searchFilterSort());
+
+  // checkout simulation uses persisted orders; show orders in admin (simple)
+  document.getElementById('admin').addEventListener('click', (e)=>{
+    // if admin area clicked to show recent orders
+    if(e.target && e.target.tagName === 'H3'){
+      // noop
+    }
+  });
+}
+
+/* -------------------------
+    Modal close central (delegated)
+    ------------------------- */
+document.addEventListener('click', (e)=>{
+  if(e.target && e.target.id === 'modal-close') closeModal();
+});
+
+/* -------------------------
+    Orders view helper (for admin) - optional
+    ------------------------- */
+function showOrders(){
+  const orders = loadOrders();
+  openModalContent(`<h3>Orders</h3><div style="max-height:360px;overflow:auto">${orders.map(o=>`<div style="padding:0.6rem;border-bottom:1px solid #eef2f6"><strong>${o.id}</strong> — <span class="small-muted">${new Date(o.created).toLocaleString()}</span><div>Total: <strong>${formatPrice(o.total)}</strong></div></div>`).join('')}</div><div style="height:0.6rem"></div><button id="closeorders" class="btn">Close</button>`);
+  document.getElementById('closeorders').addEventListener('click', closeModal);
+}
+
+/* -------------------------
+    Escape hatch: small helper functions
+    ------------------------- */
+function initUIShortcuts(){
+  // press 'o' to view orders (admin demo)
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'o' && (e.ctrlKey || e.metaKey)) { showOrders(); e.preventDefault(); }
+  });
+}
+
+/* -------------------------
+    Startup
+    ------------------------- */
+App.init();
+initUIShortcuts();
+
+/* -------------------------
+    Utility: close modal button (dynamic)
+    ------------------------- */
+// keep a small situtation: clicking "ESC" closes modal
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') {
+    if(modalBackdrop.classList.contains('open')) closeModal();
+    if(cartPanel.classList.contains('open')) cartPanel.classList.remove('open');
+  }
+});
+  </script>
+</body>
+</html>
